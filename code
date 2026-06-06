@@ -1,0 +1,32 @@
+#include <LiquidCrystal.h>
+
+// Initialize LCD (RS, E, D4, D5, D6, D7)
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+
+int sensorPin = 7;   // IR sensor output connected to digital pin 7
+int count = 0;
+int sensorState = 0;
+int lastState = 0;
+
+void setup() {
+  pinMode(sensorPin, INPUT);
+  lcd.begin(16, 2);
+  lcd.print("Object Counter");
+  delay(2000);
+  lcd.clear();
+}
+
+void loop() {
+  sensorState = digitalRead(sensorPin);
+
+  // Detect rising edge (object detected)
+  if (sensorState == HIGH && lastState == LOW) {
+    count++;
+    lcd.clear();
+    lcd.print("Count: ");
+    lcd.print(count);
+    delay(500); // debounce delay
+  }
+
+  lastState = sensorState;
+}
